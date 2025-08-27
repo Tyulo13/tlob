@@ -1,0 +1,41 @@
+[gd_scene load_steps=7 format=3 uid="uid://dglfg6pr70f4o"]
+
+[ext_resource type="Texture2D" uid="uid://dcvs7v6jjhj6p" path="res://tilemaps/sprites/skunk.png" id="1_4lhfw"]
+[ext_resource type="Script" path="res://skunk.gd" id="1_u532p"]
+[ext_resource type="Texture2D" uid="uid://n5kdpmr5kryi" path="res://player/BloodSplatter.png" id="3_7sr5o"]
+[ext_resource type="AudioStream" uid="uid://b8oc7xth6kmxu" path="res://player/hitmark sfx.mp3" id="4_6yy8e"]
+[ext_resource type="AudioStream" uid="uid://es4yj7b3lv2a" path="res://player/Splatter.mp3" id="4_j8e0g"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0q77k"]
+size = Vector2(125, 56)
+
+[node name="Skunk" type="CharacterBody2D" groups=["mobs"]]
+z_index = 1
+collision_layer = 4
+collision_mask = 19
+script = ExtResource("1_u532p")
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(-25.5, -35)
+scale = Vector2(0.374183, 0.348039)
+texture = ExtResource("1_4lhfw")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_0q77k")
+
+[node name="BloodSplat" type="Sprite2D" parent="."]
+visible = false
+z_index = 1
+position = Vector2(-3, 3)
+scale = Vector2(0.516667, 0.527778)
+texture = ExtResource("3_7sr5o")
+
+[node name="Died" type="AudioStreamPlayer2D" parent="BloodSplat"]
+position = Vector2(5.80646, -5.68422)
+scale = Vector2(1.93548, 1.89474)
+stream = ExtResource("4_j8e0g")
+
+[node name="Hurt" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("4_6yy8e")
+volume_db = -18.819

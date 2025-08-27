@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://nuca72ua5i3g"
+path="res://.godot/imported/gorilla grunt.mp3-5f665a19febd98162ddb9dae8c303468.mp3str"
+
+[deps]
+
+source_file="res://gorilla/gorilla grunt.mp3"
+dest_files=["res://.godot/imported/gorilla grunt.mp3-5f665a19febd98162ddb9dae8c303468.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

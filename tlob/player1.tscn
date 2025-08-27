@@ -1,0 +1,105 @@
+[gd_scene load_steps=15 format=3 uid="uid://bjm361hffgn35"]
+
+[ext_resource type="Script" path="res://player_1.gd" id="1_dghoi"]
+[ext_resource type="Texture2D" uid="uid://cjwbwy0hb4tot" path="res://player/sprite1.png" id="2_cee41"]
+[ext_resource type="Texture2D" uid="uid://uds6ohqwwk0x" path="res://player/sprite3.png" id="3_ql71b"]
+[ext_resource type="Texture2D" uid="uid://half8jc668ws" path="res://player/pistol.png" id="4_w8nhv"]
+[ext_resource type="Texture2D" uid="uid://ba3x66e1yu6oh" path="res://player/pistol firing.png" id="5_b03ug"]
+[ext_resource type="Script" path="res://gun.gd" id="6_hwgfm"]
+[ext_resource type="PackedScene" uid="uid://drd5w7jmudan2" path="res://bullet.tscn" id="7_o3t2j"]
+[ext_resource type="AudioStream" uid="uid://65bj37u711wg" path="res://player/gun.mp3" id="8_d2ji4"]
+[ext_resource type="AudioStream" uid="uid://dfx58mmy4mev5" path="res://player/splattrimmed.mp3" id="8_n3o28"]
+[ext_resource type="Texture2D" uid="uid://n5kdpmr5kryi" path="res://player/BloodSplatter.png" id="11_5ofki"]
+[ext_resource type="AudioStream" uid="uid://es4yj7b3lv2a" path="res://player/Splatter.mp3" id="11_uwgw2"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_omjom"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_cee41")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_ql71b")
+}],
+"loop": true,
+"name": &"Idle",
+"speed": 3.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_cee41")
+}],
+"loop": true,
+"name": &"Moving",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6ctxx"]
+size = Vector2(42, 40)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ra5eu"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_b03ug")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_w8nhv")
+}],
+"loop": false,
+"name": &"fire",
+"speed": 15.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_w8nhv")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[node name="Player1" type="CharacterBody2D" groups=["player"]]
+z_index = 5
+collision_mask = 16
+motion_mode = 1
+script = ExtResource("1_dghoi")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -1)
+scale = Vector2(0.5, 0.5)
+sprite_frames = SubResource("SpriteFrames_omjom")
+animation = &"Moving"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_6ctxx")
+
+[node name="Gun" type="AnimatedSprite2D" parent="."]
+position = Vector2(8, 20)
+scale = Vector2(0.02, 0.02)
+sprite_frames = SubResource("SpriteFrames_ra5eu")
+animation = &"fire"
+script = ExtResource("6_hwgfm")
+Bullet = ExtResource("7_o3t2j")
+
+[node name="Muzzle" type="Marker2D" parent="Gun"]
+position = Vector2(1200, -600)
+
+[node name="gunshot" type="AudioStreamPlayer2D" parent="Gun"]
+position = Vector2(-400, -1000)
+scale = Vector2(50, 50)
+stream = ExtResource("8_d2ji4")
+volume_db = -20.0
+
+[node name="Splat" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("8_n3o28")
+volume_db = -20.0
+
+[node name="BloodSplat" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(-3, 3)
+scale = Vector2(0.516667, 0.527778)
+texture = ExtResource("11_5ofki")
+
+[node name="Explosion" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("11_uwgw2")

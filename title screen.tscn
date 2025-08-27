@@ -1,0 +1,59 @@
+[gd_scene load_steps=8 format=3 uid="uid://cwsxuiqrgbsuw"]
+
+[ext_resource type="Script" path="res://title_screen.gd" id="1_0eubw"]
+[ext_resource type="Texture2D" uid="uid://dhl7ig72yyag6" path="res://title/fire png.webp" id="2_loxiq"]
+[ext_resource type="Texture2D" uid="uid://g227nstjekva" path="res://title/tlob.png" id="3_hpf24"]
+[ext_resource type="Texture2D" uid="uid://bn5ldkns0mng8" path="res://title/white screen.png" id="4_lro5j"]
+[ext_resource type="Texture2D" uid="uid://ceo0qhgvsp11k" path="res://title/play button.png" id="5_gokfs"]
+[ext_resource type="AudioStream" uid="uid://bdl4p2kaxl6fr" path="res://title/thwomp.mp3" id="6_ra3k5"]
+[ext_resource type="AudioStream" uid="uid://dkki83d0jqifb" path="res://title/catgolf.mp3" id="7_6pwsi"]
+
+[node name="TitleScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_0eubw")
+
+[node name="fire" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 245.0
+offset_right = 1156.0
+offset_bottom = 645.0
+texture = ExtResource("2_loxiq")
+
+[node name="title" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 197.0
+offset_top = -6.0
+offset_right = 993.0
+offset_bottom = 162.0
+texture = ExtResource("3_hpf24")
+
+[node name="white" type="TextureRect" parent="."]
+z_index = -1
+layout_mode = 0
+offset_right = 1162.0
+offset_bottom = 649.0
+texture = ExtResource("4_lro5j")
+
+[node name="TextureButton" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 503.0
+offset_top = 299.0
+offset_right = 653.0
+offset_bottom = 393.0
+texture_normal = ExtResource("5_gokfs")
+
+[node name="thwomp" type="AudioStreamPlayer2D" parent="."]
+position = Vector2(503, 299)
+stream = ExtResource("6_ra3k5")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("7_6pwsi")
+autoplay = true
+
+[connection signal="button_down" from="TextureButton" to="." method="pressed"]

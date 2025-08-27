@@ -1,0 +1,24 @@
+[gd_scene load_steps=5 format=3 uid="uid://udrfcy6fvnph"]
+
+[ext_resource type="Script" path="res://penny.gd" id="1_0y07c"]
+[ext_resource type="Texture2D" uid="uid://cy2unkxyvofcy" path="res://tilemaps/sprites/penny.png" id="2_m1sya"]
+[ext_resource type="AudioStream" uid="uid://cc028mlxjyryf" path="res://tilemaps/sprites/coinsfx.mp3" id="3_5jor0"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_fg48d"]
+radius = 23.0217
+
+[node name="Penny" type="Area2D"]
+script = ExtResource("1_0y07c")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("2_m1sya")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_fg48d")
+
+[node name="Pickup" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_5jor0")
+volume_db = -15.903
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

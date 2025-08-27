@@ -1,0 +1,43 @@
+[gd_scene load_steps=8 format=4 uid="uid://p7tfjdlhrw4w"]
+
+[ext_resource type="Texture2D" uid="uid://cre8ud7eu1o2" path="res://tilemaps/sprites/tilesheet1.png" id="1_6cyws"]
+[ext_resource type="Texture2D" uid="uid://4btc1uelnko0" path="res://tilemaps/sprites/sand tileset.png" id="1_bqnuo"]
+[ext_resource type="Texture2D" uid="uid://dcujnxw1ivbgg" path="res://tilemaps/sprites/edge tiles.png" id="2_jf604"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_p7ay0"]
+texture = ExtResource("1_bqnuo")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+1:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_qkis7"]
+texture = ExtResource("2_jf604")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+1:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_cwqxe"]
+texture = ExtResource("1_6cyws")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+0:1/0 = 0
+1:1/0 = 0
+1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+
+[sub_resource type="TileSet" id="TileSet_0y1m3"]
+tile_size = Vector2i(64, 64)
+physics_layer_0/collision_layer = 16
+physics_layer_0/collision_mask = 0
+sources/2 = SubResource("TileSetAtlasSource_cwqxe")
+sources/0 = SubResource("TileSetAtlasSource_p7ay0")
+sources/1 = SubResource("TileSetAtlasSource_qkis7")
+
+[node name="Grass01" type="TileMapLayer"]
+tile_map_data = PackedByteArray("AAAEAAIAAAABAAEAAAADAAIAAAABAAAAAAADAAEAAAABAAEAAAACAAEAAAAAAAAAAAACAAAAAgABAAAAAAABAAAAAgABAAAAAAABAAEAAAABAAAAAAAAAAEAAgABAAAAAAAAAAAAAgABAAAAAAAAAAIAAgABAAAAAAABAAIAAAAAAAAAAAACAAIAAAABAAAAAAAAAAMAAgABAAAAAAAAAAQAAgABAAAAAAADAAAAAgABAAAAAAAEAAAAAgABAAAAAAAFAAAAAgABAAAAAAAGAAAAAgABAAAAAAAHAAAAAgABAAAAAAAIAAAAAgABAAAAAAAJAAAAAgABAAAAAAAJAAEAAgABAAAAAAAJAAIAAgABAAAAAAAJAAMAAgABAAAAAAAJAAQAAgABAAAAAAAJAAUAAgABAAAAAAAJAAYAAgABAAAAAAAIAAYAAgABAAAAAAAHAAYAAgABAAAAAAAGAAYAAgABAAAAAAAFAAYAAgABAAAAAAAEAAYAAgABAAAAAAADAAYAAgABAAAAAAACAAYAAgABAAAAAAABAAYAAgABAAAAAAAAAAYAAgABAAAAAAAAAAUAAgABAAAAAAABAAMAAAABAAEAAAABAAQAAAABAAAAAAACAAQAAAABAAEAAAADAAQAAAABAAAAAAADAAMAAAAAAAEAAAACAAMAAAABAAAAAAABAAUAAAABAAAAAAACAAUAAAABAAEAAAADAAUAAAAAAAEAAAAEAAUAAAABAAEAAAAEAAQAAAAAAAAAAAAFAAQAAAAAAAEAAAAGAAUAAAAAAAEAAAAGAAQAAAAAAAAAAAAHAAQAAAAAAAEAAAAHAAUAAAAAAAAAAAAFAAUAAAABAAEAAAAIAAQAAAAAAAAAAAAHAAMAAAABAAAAAAAGAAMAAAABAAAAAAAFAAMAAAABAAAAAAAEAAMAAAABAAAAAAAFAAIAAAABAAAAAAAFAAEAAAABAAEAAAAEAAEAAAABAAEAAAAGAAEAAAABAAAAAAAHAAEAAAABAAEAAAAHAAIAAAABAAAAAAAGAAIAAAABAAEAAAAIAAIAAAABAAAAAAAIAAEAAAABAAEAAAAIAAMAAAAAAAAAAAAIAAUAAAABAAEAAAA=")
+tile_set = SubResource("TileSet_0y1m3")

@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://dyw0iujeh11df"]
+
+[node name="MarginContainer" type="MarginContainer"]
+offset_right = 467.0
+offset_bottom = 271.0
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 2
+text = "you win
+like for part 2"

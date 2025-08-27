@@ -1,0 +1,107 @@
+[gd_scene load_steps=16 format=3 uid="uid://bdd3ho3j84kwt"]
+
+[ext_resource type="Script" path="res://gorilla.gd" id="1_0qtg0"]
+[ext_resource type="Texture2D" uid="uid://dv1m4kv1jr7dx" path="res://gorilla/gorilla chill.png" id="2_2h4gt"]
+[ext_resource type="AudioStream" uid="uid://bgivcmwbocogd" path="res://gorilla/rock smash.mp3" id="2_v7d6j"]
+[ext_resource type="Texture2D" uid="uid://de6piawq6cfku" path="res://gorilla/gorilla squished.png" id="3_csfqw"]
+[ext_resource type="Texture2D" uid="uid://d3085qaa5gcok" path="res://gorilla/gorilla lasers.png" id="4_8n51b"]
+[ext_resource type="Texture2D" uid="uid://cbg86srdtdy0y" path="res://gorilla/gorillamad.png" id="4_cwfrt"]
+[ext_resource type="Texture2D" uid="uid://yau1hrq1mdl8" path="res://gorilla/gorilla smash.png" id="5_o57m7"]
+[ext_resource type="AudioStream" uid="uid://nuca72ua5i3g" path="res://gorilla/gorilla grunt.mp3" id="7_4jnpq"]
+[ext_resource type="PackedScene" uid="uid://00k1ydk5pfr8" path="res://laser.tscn" id="8_0862g"]
+[ext_resource type="AudioStream" uid="uid://cg35745244u7e" path="res://gorilla/pew pew.mp3" id="9_56sa5"]
+[ext_resource type="AudioStream" uid="uid://b8oc7xth6kmxu" path="res://player/hitmark sfx.mp3" id="11_2xmx8"]
+[ext_resource type="Texture2D" uid="uid://n5kdpmr5kryi" path="res://player/BloodSplatter.png" id="12_pe0l0"]
+[ext_resource type="AudioStream" uid="uid://es4yj7b3lv2a" path="res://player/Splatter.mp3" id="13_08pwn"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_j3ma4"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_2h4gt")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_8n51b")
+}],
+"loop": true,
+"name": &"lasers",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_csfqw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_cwfrt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_cwfrt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_cwfrt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_o57m7")
+}],
+"loop": false,
+"name": &"smash",
+"speed": 4.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yquq1"]
+size = Vector2(207, 195)
+
+[node name="gorilla" type="CharacterBody2D" groups=["mobs"]]
+script = ExtResource("1_0qtg0")
+Health = 150
+
+[node name="RockSmash" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("2_v7d6j")
+volume_db = -10.0
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." groups=["mobs"]]
+sprite_frames = SubResource("SpriteFrames_j3ma4")
+animation = &"idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(1.5, 8.5)
+shape = SubResource("RectangleShape2D_yquq1")
+
+[node name="Grunt" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("7_4jnpq")
+volume_db = -10.0
+
+[node name="LeftEye" type="Marker2D" parent="."]
+position = Vector2(-28, -13)
+
+[node name="RightEye" type="Marker2D" parent="."]
+position = Vector2(23, -19)
+
+[node name="Laser" parent="." instance=ExtResource("8_0862g")]
+z_index = 2
+
+[node name="pew" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("9_56sa5")
+volume_db = -10.895
+
+[node name="Hurt" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("11_2xmx8")
+volume_db = -18.819
+
+[node name="BloodSplat" type="Sprite2D" parent="."]
+visible = false
+z_index = 1
+position = Vector2(-3, 3)
+scale = Vector2(0.516667, 0.527778)
+texture = ExtResource("12_pe0l0")
+
+[node name="Died" type="AudioStreamPlayer2D" parent="BloodSplat"]
+position = Vector2(5.80646, -5.68422)
+scale = Vector2(1.93548, 1.89474)
+stream = ExtResource("13_08pwn")
+volume_db = 8.914
